@@ -1,16 +1,26 @@
-A-Using ssh
-1-if ~/.ssh/id_rsa exists you are fine otherwise run ssh-keygen
-2-copy the public key (~/.ssh/id_rsa.pub)
-3-go to account setting (middle icon top right)
-4-select ssh key (left panel)
+### Configure SSH 
 
-B-Using https
-1-go into project
-2-get the https url
-3-git clone <url>
-4-work on your files
-5-git status to see files that have been modified or created 
-6-git add to prepare ALL files for comit (including the new ones)
-7-git commit to commit this set 
-8-git checkout -b <branch name> #to create and switch to a new branch. Note that all changes will be commited to this branch only (i.e. this branch inherits everything)
-9-git checkout <tcoffee or any existing branch name> #to switch to an existing bra
+* If `~/.ssh/id_rsa` exists you are fine otherwise you have to create a SSH key by using ``ssh-keygen``
+* Copy the public key file content ``~/.ssh/id_rsa.pub``
+* Go to your [Github account SSH setting page](https://github.com/settings/ssh) 
+* Click the "Add SSH key" button, copy the copied key and save it. 
+ 
+### Clone the T-Coffee repository 
+
+Cloning a repository is the operation of creating a working copy of the remote repository on your computer. 
+
+* Move in the folder where you want to create your T-Coffee working project 
+* Enter the following command:
+
+
+
+
+    git clone git@github.com:cbcrg/tcoffee.git [target directory]
+
+Replace ``[target directory]`` with the folder name you want to be created, by default ``tcoffee`` is used. 
+
+### Check you changes 
+
+In order the files to checked or added use the following command in the project root (or any subfolder): 
+
+    git status
