@@ -33,7 +33,7 @@ In order the files to checked or added use the following command in the project 
 
 Using Git, commit is a two steps process, before you have to create the set of files to be committed, or *stage* the changes as they say, and then you can commit them. 
 
-This means that you have to tell what files you have modified, added, moved or deleted by using the following commands: 
+This means that you have to tell Git what files you have modified, added, moved or deleted by using the following commands: 
 
     git add <file names>
     git rm <file name(s)>
@@ -41,12 +41,12 @@ This means that you have to tell what files you have modified, added, moved or d
 
 You may need to repeat these as many times as are the files added/modified/deleted, wildcard can be used. 
 
-When you have done, *finalize* your commit by entering the commit command, as shown below: 
-
+When you have done, *finalize* the commit by entering the following command: 
+```
     git commit -m '<your commit message>'
+```
 
 By using the ``-a`` command line options, you can shortcut the *two steps* commit process, as shown below: 
-
 ```
    git commit -a -m '<your commit message>'
 ```
@@ -62,16 +62,16 @@ git push
  
 ###Create and switch branch  
 
-Branches are what makes Git different. By default you works in the ``master`` branch. In order to create a new branch a switch to it, use the following command: 
+Branches are what make Git different. By default you works in the ``master`` branch. In order to create a new branch and switch to it, use the following command: 
 ```
     git checkout -b <branch name>
 ```
 
-To see the current branch, use the command `git branch`
+To see the current branch, use the command `git branch`.
 
 When you created a new branch you are free to change/add/delete file(s) and commit changes as you need as explained above.
 
-When you want to switch back to the `master` branch (or another), use the following command: 
+When you want to switch back to the `master` branch (or any other), use the following command: 
 ```
    git checkout <branch name>
 ```
