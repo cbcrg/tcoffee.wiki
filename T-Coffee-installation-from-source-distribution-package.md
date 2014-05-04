@@ -1,0 +1,1 @@
+[Instructions available here](http://code.google.com/p/tcoffee/wiki/TCoffeeInstallFromDistribution)
