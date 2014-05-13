@@ -29,6 +29,10 @@ In order the files to checked or added use the following command in the project 
 
     git status
 
+Even better, use the following command to view the changes in your code you are going to commit: 
+
+    git difftool 
+
 ### Commit your changes
 
 Using Git, commit is a two steps process, before you have to create the set of files to be committed, or *stage* the changes as they say, and then you can commit them. 
