@@ -50,12 +50,12 @@ When you have done, *finalize* the commit by entering the following command:
     git commit -m '<your commit message>'
 ```
 
-By using the ``-a`` command line options, you can shortcut the *two steps* commit process, as shown below: 
+By using the ``-a`` command line options, you can commit *all* the modified files: 
 ```
    git commit -a -m '<your commit message>'
 ```
 
-It will commit *all* the your changes but files added or deleted will be ignored. 
+Please note: the above command do not commit new or deleted files. 
 
 ### Share your changes
 
