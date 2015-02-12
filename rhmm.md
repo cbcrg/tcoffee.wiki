@@ -42,7 +42,7 @@ rhmm.pl -model test.rhmm.model -data test.rhmm.data -action bw -out trained -nro
 
 On this command line:
 
-             |               |             |
+             |               |               |
 ------------ | ------------- | ------------- |
 *-action* | bw | Do Baum and Welch Estimation |
 *-nrounds* | 10 | Run 10 independent bw rounds starting from random models, keep the best |
@@ -52,7 +52,9 @@ On this command line:
 
 
 This command will output the following file:
------------- | ------------- | ------------- |
+
+             |               |
+------------ | ------------- |
 *trained.rhmm.2_6.decoded* | Data with Viterbi and Posterior decoding|
 *trained.rhmm.2_6.model* | The newly estimated model|
 *trained.rhmm.2_6.constraints* | A list of the hard set constraints for the model|
@@ -61,32 +63,35 @@ The values `2_6`indicate that your model is made of 2 states with 6 emission bin
 *Note* that although you are providing a reference model, the training procedure is only using the topology of this model (connectivity between states and number of emissions) and re-estimating every other parameter. If needed it is possible to keep constant some of these values (see the input model section).
 
 
-== Estimating your model from Data ==
+# Estimating your model from Data
 If your data is already decoded, that is to say if each bin value is associated with a given state, you can estimate your model directly from data with the following command:
-{{{
+```
  rhmm.pl  -data test.rhmm.data -model test.rhmm.model -action decode -evaluate viterbi -out estimated
-}}}
+```
 
 
 In this case you can also evaluate your model. The output line
-{{{
+```
 Data Pred   : sc1=0.80 sc2=0.73`
-}}}
+```
 
 is an evaluation based on the RST field of your training data:
-||sc1||Correspondence between the RST states and the Viterbi predicted States||
-||sc2||Minimum Sen, Sp, Sn2 value across all the states||
+
+             |               |
+------------ | ------------- |
+sc1|Correspondence between the RST states and the Viterbi predicted States|
+sc2|Minimum Sen, Sp, Sn2 value across all the states|
 
 
-== Decoding Data with a Model ==
+# Decoding Data with a Model
 Assuming you have your own model and you want to decode available data, the following command will do the trick:
-{{{
+```
 rhmm.pl -model test.rhmm.model -data test.rhmm.data -action decode -c -out decoded -nrounds 10
-}}}
+```
 
 
 It will reformat your input data file and add two fields:
-#d;0;74;RST;ST::unfair;bin;2;bpost_score;-0.08947;posterior;ST::unfair;viterbi;ST::unfair;
+\#d;0;74;RST;ST::unfair;bin;2;bpost_score;-0.08947;posterior;ST::unfair;viterbi;ST::unfair;
 
 ||bpost_score|| best posterior decoding score ||
 ||posterior|| State yielding the best posterior decoding score||
