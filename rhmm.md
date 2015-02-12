@@ -91,126 +91,146 @@ rhmm.pl -model test.rhmm.model -data test.rhmm.data -action decode -c -out decod
 
 
 It will reformat your input data file and add two fields:
+
 \#d;0;74;RST;ST::unfair;bin;2;bpost_score;-0.08947;posterior;ST::unfair;viterbi;ST::unfair;
 
 ||bpost_score|| best posterior decoding score ||
 ||posterior|| State yielding the best posterior decoding score||
 ||viterbi  || Viterbi decoding||
 
-== Generating Simulated Data with a Model ==
+# Generating Simulated Data with a Model
 Using your favourite model you can generate simulated data. The state used for emitting each bin is recorded in the `RST` field while the decoding is in the `viterbi` and `posterior`field. Generation can be achieved with the following command:
 
-{{{
+```
 rhmm.pl -model test.rhmm.model -action model2data -out replicate -n 10 -len 100 -outdata simulated
-}}}
-
-In this command line:
-|| *-n* || 10 || Generate 10 experiments||
-|| *-len* || 100 || Each experiment must contain 100 emissions||
+```
+             |               |               |
+------------ | ------------- | ------------- |
+*-n* | 10 | Generate 10 experiments|
+*-len* | 100 | Each experiment must contain 100 emissions|
 
 
 ----
 
-=Data I/0=
-==Flags==
-===Input===
+## Data I/0
+# Flags
+# Input
 Two types of data input formats are supported: comma separated values (csv) and FASTA:
 
-||* -data *||CSV files|| `-data file1 file2 ...`||
-||* -data *||FASTA files with header||`-data  file1 file2 ...`||
-||* -data2 *||FASTA files w/o header||`-data2 file1 field1 file2 field2`||
+             |               |               |
+------------ | ------------- | ------------- |
+* -data *|CSV files| `-data file1 file2 ...`|
+* -data *|FASTA files with header|`-data  file1 file2 ...`|
+* -data2 *|FASTA files w/o header|`-data2 file1 field1 file2 field2`|
 
-===Output===
-||* -out* || set the prefix name for all output files||
-||* -output* || `fasta` or `csv` (default), sets the output format||
-||* -outdata* || specify the output format for the decoded data||
+# Output
+
+             |               |
+------------ | ------------- |
+* -out* | set the prefix name for all output files|
+* -output* | `fasta` or `csv` (default), sets the output format|
+* -outdata* | specify the output format for the decoded data|
 
 By default, the output name of the data is:
-{{{
+```
 out.rhmm.<nst>_<nem>.decoded
-}}}
-==Formats== 
-===CSV format===
+```
+## Formats
+# CSV format
 The standard format for the data is set as follows:
-{{{
-#d;<exp name>;<rec unique id>;<field1>;<value1>;<field2>;<value2;...;>`
-}}}
+```
+\#d;<exp name>;<rec unique id>;<field1>;<value1>;<field2>;<value2;...;>`
+```
 
 In practice, one can have as many fields as required and those not needed by the HMM will be left untouched. The following fields are needed by the HMM:
-|| *bin* || defines the bin that emitted the observation || *must be provided as an input* ||
-|| *RST* || defines the state that emitted the bin || Not compulsory, can be provided when using reference data ||
-|| *viterbi* || Viterbi decoding, indicates which state may have produced the emission in the bin||
-|| *posterior* || Posterior decoding, indicates the most likely emitting state according to posterior decoding||
+
+             |               |               |
+------------ | ------------- | ------------- |
+*bin* | defines the bin that emitted the observation | *must be provided as an input* |
+*RST* | defines the state that emitted the bin | Not compulsory, can be provided when using reference data |
+*viterbi* | Viterbi decoding, indicates which state may have produced the emission in the bin| |
+*posterior* | Posterior decoding, indicates the most likely emitting state according to posterior decoding| |
 
 For instance, after decoding, the sample test looks like this:
   
-{{{
-#d;1;50;RST;ST::fair;bin;2;bpost_score;0.729904146308265;posterior;ST::unfair;viterbi;ST::unfair;
-}}}
+```
+\#d;1;50;RST;ST::fair;bin;2;bpost_score;0.729904146308265;posterior;ST::unfair;viterbi;ST::unfair;
+```
 
 *Note* that the bin names can be strings, numbers or any combination. The state names are also arbitrary but they must start with `ST::<statename>`, for instance, `ST::unfair`.
 
 *Note* the output can be used as input but the decoded states will be over-written.
-=== Fasta ===
+# Fasta
 The Fasta format requires that your states and your emission can be represented with a single symbol. Sample fasta files can be produced with the following command line:
 
-{{{
+```
 rhmm.pl -test -action convert -output fasta  -outdata sample.fasta
-}}}
+```
 
 In the file `sample.fasta`, each sequence corresponds to a field and each symbol of the sequence corresponds to the field value the the record having the index of the considered position. All sequences must have the same length:
 
-{{{
+```
 >1 RST
 fffffffffffffffffffufffffffffffffffuuuuuu
 >1 bin
 31422531454235621656326646532425266466664
-}}}
+```
 
 *Note* that when converting your data into a fasta format, states will be renamed using single symbol names. The renaming will only take place if the states/emissions use names longer than 1 char.
 *Note* Using FASTA is only possible when using less than 62 states and less than 62 emissions.
-----
-=Model Input=
-==Overview==
+
+
+### Model Input
+## Overview
 Models can be specified in two ways: either via the command line or via a file.
-==Flags==
+## Flags
 
-===Input===
-||-model||specifies the name of the file containing the model||
-||-nst||specifies the number of states for the model (`-model topology`)||
-||-nem||specifies the number of emissions for the model (`-model topology`)||
+#Input
 
-===Output===
-||-outmodel||Name of the output model||
-||-outmodel_f||zeros or default, print probabilities equal to zero in the output model||
+             |               |
+------------ | ------------- |
+-model|specifies the name of the file containing the model|
+-nst|specifies the number of states for the model (`-model topology`)|
+-nem|specifies the number of emissions for the model (`-model topology`)|
 
-==Specification via the Command Line==
+#Output
+
+             |               |
+------------ | ------------- |
+-outmodel|Name of the output model|
+-outmodel_f|zeros or default, print probabilities equal to zero in the output model|
+
+##Specification via the Command Line
 The simplest mode is via the command line. It will create a fully connected model with the same number of emissions for each state. The following command:
 
-{{{
+```
 rhmm.pl -model topology -nst 4 -nem 5 -outmodel xx
-}}}
+```
 
 Will output a model with four fully connected states each emitting 5 symbols with the same probability. If data is provided via `-data` or via `-data2`, the emissions can be identified from the data and `-nem` can be omitted.
 
-==Specification via a file==
+##Specification via a file
 
 It is possible to describe complex models in a generic way using the following set of instruction:
-||#set||explicit setting of an emission or a transition value||
-||#bset||batch setting of transitions or emission values||
-||#graph||definition of a sub graph made of combined states and emissions||
+
+             |               |
+------------ | ------------- |
+#set|explicit setting of an emission or a transition value|
+#bset|batch setting of transitions or emission values|
+#graph|definition of a sub graph made of combined states and emissions|
 
 *Note* Emissions and States are distinguished by the prefix *ST::* used for naming the states.
 
-=== Transition/Emission declaration: #set ===
+# Transition/Emission declaration: \#set 
 This is the standard way of declaring a model. It involves declaring the probability for each state transition and each emission. The number of emission must be the same for each state. Any emission or transition undeclared will be forbidden and will stay to 0 during training. For instance, the model for the ODC is as follows:
-{{{
-#comment;Reference_test
-#set;ST::fair;ST::fair;0.9500;
-#set;ST::fair;ST::unfair;0.0500;
-#set;ST::unfair;ST::fair;0.0500;
-#set;ST::unfair;ST::unfair;0.9500;
-#set;ST::fair;1;0.1667;
+
+```
+\#comment;Reference_test
+\#set;ST::fair;ST::fair;0.9500;
+\#set;ST::fair;ST::unfair;0.0500;
+\#set;ST::unfair;ST::fair;0.0500;
+\#set;ST::unfair;ST::unfair;0.9500;
+\#set;ST::fair;1;0.1667;
 #set;ST::fair;2;0.1667;
 #set;ST::fair;3;0.1667;
 #set;ST::fair;4;0.1667;
