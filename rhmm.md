@@ -112,9 +112,9 @@ rhmm.pl -model test.rhmm.model -action model2data -out replicate -n 10 -len 100 
 
 ----
 
-## Data I/0
-# Flags
-# Input
+# Data I/0
+## Flags
+## Input
 Two types of data input formats are supported: comma separated values (csv) and FASTA:
 
              |               |               |
