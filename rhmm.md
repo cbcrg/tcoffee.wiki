@@ -33,26 +33,29 @@ _test.rhmm.data_ | Simulated data from the model
 
 *Note* that the simulated data has a field named RST that means Reference State. It indicates which dice was used when running the model.
 
-== Estimating a model from data with Baum and Welch ==
+# Estimating a model from data with Baum and Welch
 The following command will estimate a model having the highest probability given the data. The topology of the model will remain unchanged and the procedure will only estimate the transitions and the emissions. The emissions and transitions set to 0 in the seed model will keep these values. The other values will be re-estimated unless they are fixed (see the Format section for the models). The following command will run the Baum and Welch estimation on your data:
 
-{{{
+```
 rhmm.pl -model test.rhmm.model -data test.rhmm.data -action bw -out trained -nrounds 10 -nit 1000 -evaluate viterbi
-}}}
+```
 
 On this command line:
 
-|| *-action* || bw|| Do Baum and Welch Estimation ||
-|| *-nrounds* || 10|| Run 10 independent bw rounds starting from random models, keep the best||
-|| *-nit*||100||Run up to 100 iterations on each bw round||
-|| *-evaluate* || viterbi||Use the RST field (reference) to evaluate your viterbi decoding||
-|| *-out* ||trained||Prefix for output files||
+             |               |             |
+------------ | ------------- | ------------- |
+*-action* | bw | Do Baum and Welch Estimation |
+*-nrounds* | 10 | Run 10 independent bw rounds starting from random models, keep the best |
+*-nit*| 100 | Run up to 100 iterations on each bw round |
+*-evaluate* | viterbi | Use the RST field (reference) to evaluate your viterbi decoding |
+*-out* | trained | Prefix for output files |
 
 
 This command will output the following file:
-|| *trained.rhmm.2_6.decoded* || Data with Viterbi and Posterior decoding||
-|| *trained.rhmm.2_6.model* || The newly estimated model||
-|| *trained.rhmm.2_6.constraints* || A list of the hard set constraints for the model||
+------------ | ------------- | ------------- |
+*trained.rhmm.2_6.decoded* | Data with Viterbi and Posterior decoding|
+*trained.rhmm.2_6.model* | The newly estimated model|
+*trained.rhmm.2_6.constraints* | A list of the hard set constraints for the model|
 
 The values `2_6`indicate that your model is made of 2 states with 6 emission bins each. 
 *Note* that although you are providing a reference model, the training procedure is only using the topology of this model (connectivity between states and number of emissions) and re-estimating every other parameter. If needed it is possible to keep constant some of these values (see the input model section).
