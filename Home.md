@@ -6,4 +6,4 @@
 * [T-Coffee tutorials](T-Coffee-Tutorials)
 * [T-Coffee downloads](http://www.tcoffee.org/Projects/tcoffee/index.html#DOWNLOAD)
 * [T-Coffee web-server](http://tcoffee.crg.cat)
-* [T-Coffee manual](TCoffee-manual)
+* [T-Coffee meta manual](T-Coffee-meta-manual)
