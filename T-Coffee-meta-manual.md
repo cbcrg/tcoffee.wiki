@@ -11,7 +11,7 @@ You need GNU make and Python installed in your computer
 
     easy_install -U Sphinx 
 
-2) Clone the T-Coffee repository from Github (if you do not have already): 
+2) Clone the T-Coffee repository from Github (if you don't have it already): 
 
     git clone git@github.com:cbcrg/tcoffee.git
 
@@ -19,6 +19,6 @@ You need GNU make and Python installed in your computer
 
     cd tcoffee/docs 
 
-4) Edit the ".rst" files with your favourite text editor. At this link there's an useful rst format primer: 
+4) Edit the `.rst` files with your favourite text editor. At this link there's an useful rst format primer: 
 
 http://sphinx-doc.org/rest.html  
