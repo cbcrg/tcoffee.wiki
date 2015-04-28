@@ -1,4 +1,3 @@
-# T-Coffee meta manual 
 
 T-Coffee documentation is written in the [RestructuredText](http://en.wikipedia.org/wiki/ReStructuredText) format by using the [Sphinx](http://sphinx-doc.org/) tool.
 
